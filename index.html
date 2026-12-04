@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pilotage L'entre-Deux</title>
+<style>
+:root{--color-fg:#1d1d1b;--color-fg-muted:#6b6a66;--color-bg:#ffffff;--color-panel:#faf8f3;--color-border-line:#e5e0d5;--color-ok:#1f7a4d;--color-bad:#b5452f;--cds-surface-popover:#fff;--cds-border:#e5e0d5;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.12)}
+@media (prefers-color-scheme:dark){:root{--color-fg:#ece9e3;--color-fg-muted:#a8a49c;--color-bg:#1b1b1a;--color-panel:#242423;--color-border-line:#3a3936;--color-ok:#6cc59a;--color-bad:#f08a74;--cds-surface-popover:#2a2a29;--cds-border:#3a3936}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.45 Calibri,'Segoe UI',system-ui,sans-serif}
+.wrap{padding:20px max(4vw,16px) 40px}
+.lg{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:#F6F1E7;color:#222826}
+.lg-box{width:100%;max-width:360px;text-align:center}
+.lg-box img{width:220px;max-width:70%;height:auto;margin:0 auto 18px;display:block}
+.lg-box h1{font-size:20px;margin:0 0 4px}
+.lg-box p{font-size:14px;color:#6b6a66;margin:0 0 18px}
+.lg-box input[type=password]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9d2c3;border-radius:10px;background:#fff;color:#222826}
+.lg-box label{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:#6b6a66;margin:12px 0}
+.lg-box button{width:100%;font:inherit;font-size:16px;font-weight:700;padding:12px;border:0;border-radius:999px;background:#1F4D3D;color:#fff;cursor:pointer}
+.lg-err{color:#b5452f;font-size:13px;min-height:18px;margin-top:10px}
+.out{font-size:12px;color:var(--color-fg-muted);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;font-family:inherit}
+.maj{font-size:12px;color:var(--color-fg-muted);margin:10px 0 0}
+.dash-skeleton{opacity:.4}
+.ed{--ed-green:#2E6B54;--ed-deep:#1F4D3D;--ed-brass:#B07D2B;--ed-coral:#B07D2B;--ed-pale:color-mix(in srgb,var(--color-fg) 14%,transparent);--ed-soft:color-mix(in srgb,#2E6B54 42%,transparent);font-family:Calibri,'Segoe UI',var(--font-anthropic-sans),sans-serif;color:var(--color-fg);max-width:760px;margin:0 auto}
+.ed *{box-sizing:border-box;min-width:0}
+.ed-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ed-brand{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ed-green);margin:0}
+.ed-logo{display:block;width:min(280px,72vw);height:auto;margin:0 0 8px -6px}
+@media (prefers-color-scheme:dark){.ed-logo{filter:brightness(1.8) saturate(.85)}}
+.ed-title{font-size:28px;line-height:1.1;margin:2px 0 0;font-weight:700}
+.ed-note{font-size:13px;color:var(--color-fg-muted);margin:6px 0 0}
+.ed-tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--color-border-line);border-radius:999px;background:var(--color-panel)}
+.ed-tab{font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;border:0;border-radius:999px;padding:8px 16px;background:transparent;color:var(--color-fg-muted);cursor:pointer;min-height:36px}
+.ed-tab[aria-selected=true]{background:var(--ed-deep);color:#fff}
+.ed-tab:focus-visible{outline:2px solid var(--ed-coral);outline-offset:2px}
+.ed-sec[hidden]{display:none!important}
+.ed-hero{background:var(--ed-deep);color:#fff;border-radius:14px;padding:20px 20px 14px;min-height:150px}
+.ed-hero-k{font-size:14px;opacity:.85}
+.ed-hero-v{font-size:clamp(34px,7vw,44px);font-weight:700;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.ed-hero-v small{font-size:16px;font-weight:400;opacity:.8}
+.ed-hero-s{font-size:14px;opacity:.88;margin-top:2px}
+.ed-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ed-chip{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13px;white-space:nowrap}
+.ed-prog{height:10px;background:rgba(255,255,255,.2);border-radius:5px;overflow:hidden;margin-top:12px}
+.ed-prog>div{height:100%;background:#fff}
+.ed-hero-f{font-size:12px;opacity:.88;margin-top:6px}
+.ed-h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ed-green);margin:26px 0 10px}
+.ed-bref{margin:0;padding-left:18px;font-size:15px;line-height:1.45}
+.ed-bref li{margin:0 0 6px}
+.ed-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;min-height:88px}
+.ed-tile{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:10px;padding:12px}
+.ed-tile-k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-fg-muted)}
+.ed-tile-v{font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.ed-tile-s{font-size:12px;color:var(--color-fg-muted);margin-top:2px}
+.ed-cap{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--color-fg-muted);margin-top:6px}
+.ed-chart{position:relative;min-height:130px}
+.ed-cols{display:flex;align-items:flex-end;gap:2px;height:110px;border-bottom:1px solid var(--color-border-line)}
+.ed-col{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;cursor:default}
+.ed-col>i{display:block;border-radius:3px 3px 0 0;min-height:2px}
+.ed-col>b{font-size:10px;color:var(--ed-brass);text-align:center;white-space:nowrap;margin-bottom:2px}
+.ed-pair{flex:1 1 0;display:flex;align-items:flex-end;gap:1px;height:100%}
+.ed-pair>i{flex:1 1 0;display:block;border-radius:2px 2px 0 0;min-height:2px}
+.ed-ticks{display:flex;gap:2px}
+.ed-ticks>span{flex:1 1 0;text-align:center;font-size:10px;color:var(--color-fg-muted);padding-top:3px}
+.ed-rain>span{flex:1 1 0;text-align:center;font-size:12px;line-height:8px;color:#5B7FA6;height:8px}
+.ed-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover,var(--color-panel));border:1px solid var(--cds-border,var(--color-border-line));box-shadow:var(--cds-shadow-popover,none);border-radius:6px;padding:4px 8px;font-size:12px;white-space:nowrap;transform:translate(-50%,-100%);top:0}
+.ed-legend{font-size:11px;color:var(--color-fg-muted);margin-top:6px;display:flex;flex-wrap:wrap;gap:12px}
+.ed-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.ed-rows{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr) max-content max-content;gap:6px 10px;align-items:center;font-size:14px}
+.ed-rows .bar{height:12px;border-radius:6px}
+.ed-rows .v{font-size:12px;color:var(--color-fg-muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ed-rows .e{font-size:12px;font-weight:700;text-align:right;white-space:nowrap}
+.ed-list{display:grid;grid-template-columns:20px minmax(0,1fr) max-content;gap:6px 6px;font-size:14px}
+.ed-list .n{color:var(--color-fg-muted);font-size:12px}
+.ed-list .v{color:var(--color-fg-muted);font-size:12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ed-tbl{display:grid;gap:0;font-size:13px}
+.ed-tbl>div{padding:6px 0;border-top:1px solid var(--color-border-line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ed-tbl>div.h{border-top:0;font-size:11px;color:var(--color-fg-muted);padding-top:0}
+.ed-tbl>div.l{text-align:left;white-space:normal}
+.ed-heat{display:grid;grid-template-columns:40px repeat(3,minmax(0,1fr));gap:4px;font-size:12px;align-items:center}
+.ed-heat .c{height:34px;line-height:34px;border-radius:5px;text-align:center;font-variant-numeric:tabular-nums}
+.ed-heat .hd{font-size:11px;color:var(--color-fg-muted);text-align:center}
+.ed-heat .pt{font-weight:700;color:var(--ed-green);text-align:center}
+.ed-progbar{height:14px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:7px;overflow:hidden}
+.ed-progbar>div{height:100%;background:var(--ed-green)}
+.ed-box{margin-top:12px;padding:12px 14px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:10px;font-size:14px}
+.ed-small{font-size:11px;color:var(--color-fg-muted);margin-top:6px;line-height:1.4}
+.ed-ok{color:var(--color-ok)}.ed-bad{color:var(--color-bad)}.ed-mut{color:var(--color-fg-muted)}
+.ed-fail{font-size:13px;color:var(--color-bad);padding:8px 0}
+@media (max-width:420px){.ed-tab{padding:8px 12px}.ed-title{font-size:24px}}
+@media print{.ed-tabs{display:none}.ed-sec{break-before:page}.ed-sec:first-of-type{break-before:auto}}
+</style>
+</head>
+<body>
+<div class="lg" id="login" hidden>
+<form class="lg-box" id="lgf" autocomplete="on">
+<img id="lglogo" alt="L'entre-Deux">
+<h1>Pilotage du bar</h1>
+<p>Accès réservé. Entrez le mot de passe.</p>
+<input type="text" name="username" value="pilotage" autocomplete="username" hidden>
+<input type="password" id="pw" name="password" autocomplete="current-password" placeholder="Mot de passe" required>
+<label><input type="checkbox" id="rem" checked> Rester connecté sur cet appareil</label>
+<button type="submit">Ouvrir</button>
+<div class="lg-err" id="err"></div>
+</form>
+</div>
+<div class="wrap" id="app" hidden>
+<div class="ed">
+<div class="ed-head">
+<div>
+<img class="ed-logo" src="data:image/png;base64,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" alt="L'entre-Deux" width="900" height="162">
+<h1 class="ed-title" id="titre">Pilotage du bar</h1>
+<p class="ed-note">Exemple avec des chiffres fictifs (vus le 1er octobre 2027). Les vrais chiffres Lightspeed remplaceront l'exemple dès l'ouverture.</p>
+</div>
+<div class="ed-tabs" role="tablist" aria-label="Rapport">
+<button class="ed-tab" type="button" role="tab" id="tab-j1" data-tab="j1" aria-selected="true">J+1</button>
+<button class="ed-tab" type="button" role="tab" id="tab-mensuel" data-tab="mensuel" aria-selected="false">MENSUEL</button>
+<button class="ed-tab" type="button" role="tab" id="tab-annuel" data-tab="annuel" aria-selected="false">ANNUEL</button>
+</div>
+</div>
+<section class="ed-sec" id="j1" role="tabpanel" aria-labelledby="tab-j1">
+<div class="ed-hero" data-draw="j1-hero" data-source="j1">—</div>
+<div class="ed-tiles" data-draw="j1-tiles" data-source="j1"></div>
+<h2 class="ed-h2" id="j1-fil">Le fil de la journée</h2>
+<div class="ed-chart" data-draw="j1-heures" data-source="j1"></div>
+<h2 class="ed-h2" id="j1-mix">Mix catégories</h2>
+<div data-draw="j1-cat" data-source="j1"></div>
+<h2 class="ed-h2" id="j1-top">Top 5 produits</h2>
+<div data-draw="j1-top-l" data-source="j1"></div>
+<h2 class="ed-h2" id="j1-mois">Mois en cours</h2>
+<div data-draw="j1-mois-p" data-source="j1"></div>
+<h2 class="ed-h2" id="j1-enc">Encaissements</h2>
+<div data-draw="j1-pay" data-source="j1"></div>
+</section>
+<section class="ed-sec" id="mensuel" role="tabpanel" aria-labelledby="tab-mensuel" hidden>
+<div class="ed-hero" data-draw="m-hero" data-source="mensuel">—</div>
+<h2 class="ed-h2" id="m-bref">En bref</h2>
+<ul class="ed-bref" data-draw="m-bref-l" data-source="mensuel"></ul>
+<div class="ed-tiles" data-draw="m-tiles" data-source="mensuel"></div>
+<h2 class="ed-h2" id="m-coup">Le mois en un coup d'œil</h2>
+<div class="ed-chart" data-draw="m-jours" data-source="mensuel"></div>
+<h2 class="ed-h2" id="m-top3">Top 3 des meilleures journées</h2>
+<div data-draw="m-top3-l" data-source="mensuel"></div>
+<h2 class="ed-h2" id="m-sem">Par jour de semaine</h2>
+<div data-draw="m-sem-r" data-source="mensuel"></div>
+<h2 class="ed-h2" id="m-cren">Quand se fait le chiffre</h2>
+<div data-draw="m-cren-h" data-source="mensuel"></div>
+<h2 class="ed-h2" id="m-mix">Mix catégories</h2>
+<div data-draw="m-mix-r" data-source="mensuel"></div>
+<h2 class="ed-h2" id="m-top">Top 10 produits</h2>
+<div data-draw="m-top-l" data-source="mensuel"></div>
+<h2 class="ed-h2" id="m-phares">Produits phares en retrait</h2>
+<div data-draw="m-phares-t" data-source="mensuel"></div>
+<p class="ed-small">Les 5 produits les moins vendus parmi les produits phares (boissons et cuisine), avec leur évolution vs le mois précédent.</p>
+<h2 class="ed-h2" id="m-vend">Ventes encaissées</h2>
+<div data-draw="m-vend-r" data-source="mensuel"></div>
+<h2 class="ed-h2" id="m-enc">Encaissements</h2>
+<div data-draw="m-pay" data-source="mensuel"></div>
+<h2 class="ed-h2" id="m-annee">Année en cours</h2>
+<div data-draw="m-annee-p" data-source="mensuel"></div>
+</section>
+<section class="ed-sec" id="annuel" role="tabpanel" aria-labelledby="tab-annuel" hidden>
+<div class="ed-hero" data-draw="a-hero" data-source="annuel">—</div>
+<h2 class="ed-h2" id="a-bref">En bref</h2>
+<ul class="ed-bref" data-draw="a-bref-l" data-source="annuel"></ul>
+<div class="ed-tiles" data-draw="a-tiles" data-source="annuel"></div>
+<h2 class="ed-h2" id="a-mois">Mois par mois</h2>
+<div class="ed-chart" data-draw="a-mois-c" data-source="annuel"></div>
+<h2 class="ed-h2" id="a-detail">Le détail des mois</h2>
+<div data-draw="a-mois-t" data-source="annuel"></div>
+<p class="ed-small">Fréquentation (tickets) et panier moyen mois par mois : ce qui fait bouger le CA.</p>
+<h2 class="ed-h2" id="a-sem">Par jour de semaine</h2>
+<div data-draw="a-sem-r" data-source="annuel"></div>
+<h2 class="ed-h2" id="a-cren">Quand se fait le chiffre</h2>
+<div data-draw="a-cren-h" data-source="annuel"></div>
+<h2 class="ed-h2" id="a-mix">Mix catégories</h2>
+<div data-draw="a-mix-r" data-source="annuel"></div>
+<h2 class="ed-h2" id="a-top">Top 10 produits de l'année</h2>
+<div data-draw="a-top-l" data-source="annuel"></div>
+<h2 class="ed-h2" id="a-phares">Produits phares en retrait</h2>
+<div data-draw="a-phares-t" data-source="annuel"></div>
+<p class="ed-small">Les 5 produits les moins vendus parmi les produits phares, avec leur évolution sur les 3 derniers mois vs les 3 précédents.</p>
+<h2 class="ed-h2" id="a-vend">Ventes encaissées</h2>
+<div data-draw="a-vend-r" data-source="annuel"></div>
+<h2 class="ed-h2" id="a-enc">Encaissements</h2>
+<div data-draw="a-pay" data-source="annuel"></div>
+</section>
+</div>
+<p class="maj"><span id="maj"></span> · <button class="out" id="out" type="button">Se déconnecter</button></p>
+</div>
+<script>
+(function(){
+var ED = window.__ED = {data:null, draws:{}};
+window.dash = {
+data: function(id){ return ED.data ? {status:'ok', data:ED.data[id]||[], columns:[]} : {status:'loading', data:[]}; },
+draw: function(n,f){ ED.draws[n]=f; },
+onData: function(){}, setLink: function(){}, colors: []
+};
+ED.run = function(){
+document.querySelectorAll('#app [data-draw]').forEach(function(el){
+if (el.closest('[hidden]')) return;
+var f = ED.draws[el.dataset.draw]; if (!f) return;
+try { f(el); } catch(e) { console.error(el.dataset.draw, e); }
+});
+};
+})();
+</script>
+<script>
+{
+const fEur0 = new Intl.NumberFormat('fr-FR', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0});
+const fEur2 = new Intl.NumberFormat('fr-FR', {style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fNum = new Intl.NumberFormat('fr-FR', {maximumFractionDigits: 0});
+const eur = (v, d) => v == null ? '—' : (d ? fEur2 : fEur0).format(v);
+const num = (v) => v == null ? '—' : fNum.format(v);
+const pct = (v) => v == null ? '—' : (Math.round(v) >= 0 ? '+' : '−') + Math.abs(Math.round(v)) + ' %';
+const pts = (v) => Math.round(v) === 0 ? '=' : (v > 0 ? '+' : '−') + Math.abs(Math.round(v)) + ' pt';
+const arrow = (v) => (v >= 0 ? '▲ ' : '▼ ');
+const okc = (v) => v >= 0 ? 'ed-ok' : 'ed-bad';
+function h(tag, attrs, ...kids) {
+const e = document.createElement(tag);
+for (const [k, v] of Object.entries(attrs || {})) {
+if (v == null) continue;
+if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v);
+}
+for (const k of kids.flat()) if (k != null) e.append(k instanceof Node ? k : String(k));
+return e;
+}
+const mk = (ds, bloc, cle, field) => ({'data-source': ds, 'data-field': field || 'valeur', 'data-where': 'bloc=' + bloc + '&cle=' + cle});
+function load(ds) {
+const d = dash.data(ds);
+if (d.status !== 'ok') return {status: d.status};
+const by = {};
+for (const r of d.data) (by[r.bloc] = by[r.bloc] || []).push(r);
+const get = (b, c) => (by[b] || []).find((r) => r.cle === String(c)) || {};
+return {status: 'ok', by, get, list: (b) => by[b] || []};
+}
+function guard(el, D, cls) {
+if (D.status === 'ok') { el.classList.remove('dash-skeleton'); return true; }
+if (D.status === 'loading') { el.replaceChildren(); el.classList.add('dash-skeleton'); return false; }
+el.classList.remove('dash-skeleton');
+el.replaceChildren(D.status === 'error' ? h('div', {class: 'ed-fail'}, 'Impossible de charger ce bloc.') : '—');
+return false;
+}
+function chip(ds, bloc, cle, v, label) {
+return h('span', {class: 'ed-chip'}, h('b', mk(ds, bloc, cle), arrow(v) + pct(v)), ' ' + label);
+}
+function tile(label, valueNode, sub) {
+return h('div', {class: 'ed-tile'}, h('div', {class: 'ed-tile-k'}, label), h('div', {class: 'ed-tile-v'}, valueNode), h('div', {class: 'ed-tile-s'}, sub));
+}
+function hrows(ds, items, opts) {
+const o = opts || {};
+const mx = Math.max(...items.map((r) => r.valeur || 0), 1);
+const g = h('div', {class: 'ed-rows', style: o.ecart ? '' : 'grid-template-columns:minmax(0,max-content) minmax(0,1fr) max-content'});
+for (const r of items) {
+g.append(h('span', {}, r.texte));
+g.append(h('div', {class: 'bar', style: 'width:' + Math.max(1, r.valeur / mx * 100) + '%;background:' + (o.color || 'var(--ed-green)')}));
+const v = h('span', {class: 'v'}, h('span', mk(ds, r.bloc, r.cle), o.money2 ? eur(r.valeur, 2) : eur(r.valeur)), o.suffix || '');
+if (r.part != null) v.append(' · ', h('span', mk(ds, r.bloc, r.cle, 'part'), Math.round(r.part) + ' %'));
+g.append(v);
+if (o.ecart === 'pct') g.append(h('span', {class: 'e ' + okc(r.ecart), ...mk(ds, r.bloc, r.cle, 'ecart')}, pct(r.ecart)));
+if (o.ecart === 'pts') g.append(h('span', {class: 'e ' + (Math.round(r.ecart) === 0 ? 'ed-mut' : okc(r.ecart)), ...mk(ds, r.bloc, r.cle, 'ecart')}, pts(r.ecart)));
+}
+return g;
+}
+function plist(ds, items) {
+const g = h('div', {class: 'ed-list'});
+for (const r of items) {
+g.append(h('span', {class: 'n'}, r.cle), h('span', {}, r.texte),
+h('span', {class: 'v'}, '×', h('span', mk(ds, r.bloc, r.cle, 'qte'), num(r.qte)), ' · ', h('span', mk(ds, r.bloc, r.cle), eur(r.valeur))));
+}
+return g;
+}
+function phares(ds, items, col) {
+const g = h('div', {class: 'ed-tbl', style: 'grid-template-columns:minmax(0,1fr) max-content max-content max-content;column-gap:14px'});
+g.append(h('div', {class: 'h l'}, 'Produit'), h('div', {class: 'h'}, 'Ventes'), h('div', {class: 'h'}, 'CA TTC'), h('div', {class: 'h'}, col));
+for (const r of items) {
+g.append(h('div', {class: 'l'}, r.texte), h('div', {}, '×', h('span', mk(ds, r.bloc, r.cle, 'qte'), num(r.qte))),
+h('div', mk(ds, r.bloc, r.cle), eur(r.valeur)), h('div', {class: okc(r.ecart), style: 'font-weight:700', ...mk(ds, r.bloc, r.cle, 'ecart')}, pct(r.ecart)));
+}
+return g;
+}
+function heat(ds, D) {
+const parts = D.list('cren_part');
+const cells = D.list('cren');
+const mx = Math.max(...cells.map((c) => c.valeur), 1);
+const g = h('div', {class: 'ed-heat'});
+g.append(h('span', {}), ...parts.map((p) => h('span', {class: 'hd'}, p.texte)));
+const jours = [...new Set(cells.map((c) => c.texte))];
+for (const j of jours) {
+g.append(h('span', {}, j));
+for (const c of cells.filter((c) => c.texte === j)) {
+const a = c.valeur / mx;
+g.append(h('div', {class: 'c', style: 'background:color-mix(in srgb,var(--ed-deep) ' + Math.round(10 + a * 90) + '%,var(--color-panel));color:' + (a > .55 ? '#fff' : 'var(--color-fg)'), ...mk(ds, c.bloc, c.cle)}, eur(c.valeur)));
+}
+}
+g.append(h('span', {class: 'ed-mut', style: 'font-size:11px'}, 'Part'), ...parts.map((p) => h('span', {class: 'pt', ...mk(ds, p.bloc, p.cle)}, Math.round(p.valeur) + ' %')));
+const pan = D.list('cren_panier');
+if (pan.length) g.append(h('span', {class: 'ed-mut', style: 'font-size:11px'}, 'Panier'), ...pan.map((p) => h('span', {class: 'pt', ...mk(ds, p.bloc, p.cle)}, eur(p.valeur, 2))));
+return h('div', {}, g, h('p', {class: 'ed-small'}, 'CA HT moyen par créneau, selon le jour de la semaine. En bas : part de chaque créneau dans le CA, et panier moyen TTC par ticket.'));
+}
+function pmTile(ds, D, label, byDate) {
+const a = D.get('pointmort', 'atteint');
+if (!a.cle) return null;
+const m = (f) => mk(ds, 'pointmort', 'atteint', f);
+if (a.valeur == null) return tile(label, 'Non atteint', ['il manque ', h('span', m('ecart'), eur(a.ecart)), ' HT (seuil ', h('span', m('ref'), eur(a.ref)), ')']);
+return byDate
+? tile(label, h('span', m('texte'), a.texte), [h('span', m(), num(a.valeur)), 'e jour ouvert · seuil ', h('span', m('ref'), eur(a.ref)), ' HT'])
+: tile(label, [h('span', m(), num(a.valeur)), 'e jour'], [a.texte + ' · seuil ', h('span', m('ref'), eur(a.ref)), ' HT']);
+}
+function rainTile(ds, D) {
+const s = D.get('meteo', 'sec'), r = D.get('meteo', 'pluie');
+if (!s.cle || !r.cle) return null;
+const m = (c, f) => mk(ds, 'meteo', c, f);
+return tile('Effet pluie', h('span', {class: okc(r.ecart), ...m('pluie', 'ecart')}, pct(r.ecart)),
+[h('span', m('pluie', 'qte'), num(r.qte)), ' j. de pluie : ', h('span', m('pluie'), eur(r.valeur)), '/j vs ', h('span', m('sec'), eur(s.valeur)), ' par temps sec']);
+}
+// colonnes avec info-bulle
+function columns(el, items, o) {
+const box = h('div', {class: 'ed-cols', role: 'img', 'aria-label': o.aria});
+const ticks = h('div', {class: 'ed-ticks'});
+const rain = o.rain ? h('div', {class: 'ed-ticks ed-rain', 'aria-hidden': 'true'}) : null;
+const tip = h('div', {class: 'ed-tip', hidden: ''});
+const mx = Math.max(...items.map((i) => Math.max(i.v || 0, i.v2 || 0)), 1);
+items.forEach((it) => {
+let col;
+if (o.pair) {
+col = h('div', {class: 'ed-pair'}, h('i', {style: 'height:' + (it.v2 / mx * 100) + '%;background:var(--ed-pale)'}),
+it.v == null ? h('i', {style: 'background:transparent'}) : h('i', {style: 'height:' + (it.v / mx * 100) + '%;background:' + it.color}));
+} else {
+col = h('div', {class: 'ed-col'}, it.top ? h('b', {}, it.top) : null, h('i', {style: 'height:' + Math.max(2, it.v / mx * (it.top ? 88 : 100)) + '%;background:' + it.color}));
+}
+col.addEventListener('pointerenter', () => {
+tip.textContent = it.tip; tip.hidden = false;
+const b = col.getBoundingClientRect(), p = el.getBoundingClientRect();
+const x = Math.min(Math.max(b.left - p.left + b.width / 2, 60), p.width - 60);
+tip.style.left = x + 'px'; tip.style.top = '0px';
+});
+col.addEventListener('pointerleave', () => { tip.hidden = true; });
+box.append(col);
+ticks.append(h('span', {}, it.tick || ''));
+if (rain) rain.append(h('span', {}, it.rain ? '•' : ''));
+});
+el.replaceChildren(tip, box, ...(rain ? [rain] : []), ticks);
+}
+// ---------- J+1
+dash.draw('j1-hero', (el) => {
+const D = load('j1'); if (!guard(el, D)) return;
+const g = (c) => D.get('entete', c);
+el.replaceChildren(
+h('div', {class: 'ed-hero-k'}, g('jour').texte, ...(g('meteo').cle ? [' · ', h('span', mk('j1', 'entete', 'meteo'), num(g('meteo').valeur) + ' °C'), g('meteo').texte === 'pluie' ? ', pluie' : ', temps sec'] : [])),
+h('div', {class: 'ed-hero-v'}, h('span', mk('j1', 'entete', 'ca_ttc'), eur(g('ca_ttc').valeur)), ' ', h('small', {}, 'TTC')),
+h('div', {class: 'ed-hero-s'}, h('span', mk('j1', 'entete', 'ca_ht'), eur(g('ca_ht').valeur)), ' HT · objectif du jour ', h('span', mk('j1', 'entete', 'objectif'), eur(g('objectif').valeur)), ' HT'),
+h('div', {class: 'ed-chips'}, chip('j1', 'entete', 'vs_objectif', g('vs_objectif').valeur, 'vs objectif'), chip('j1', 'entete', 'vs_s1', g('vs_s1').valeur, 'vs ' + g('vs_s1').texte)));
+});
+dash.draw('j1-tiles', (el) => {
+const D = load('j1'); if (!guard(el, D)) return;
+const t = D.get('kpi', 'tickets'), p = D.get('kpi', 'panier');
+el.replaceChildren(
+tile('Tickets', h('span', mk('j1', 'kpi', 'tickets'), num(t.valeur)), [h('span', mk('j1', 'kpi', 'tickets', 'ecart'), pct(t.ecart)), ' vs S-1']),
+tile('Panier moyen', [h('span', mk('j1', 'kpi', 'panier'), eur(p.valeur, 2)), ' TTC'], [h('span', mk('j1', 'kpi', 'panier', 'ecart'), pct(p.ecart)), ' vs S-1']));
+});
+dash.draw('j1-heures', (el) => {
+const D = load('j1'); if (!guard(el, D)) return;
+const hs = D.list('heure');
+const pk = hs.reduce((a, b) => (b.valeur > a.valeur ? b : a), hs[0] || {});
+const mx = pk.valeur || 1;
+columns(el, hs.map((r) => ({v: r.valeur, color: r.cle === pk.cle ? 'var(--ed-brass)' : (r.valeur >= mx * .5 ? 'var(--ed-green)' : 'var(--ed-soft)'),
+tip: r.texte + ' · ' + eur(r.valeur) + ' TTC', tick: Number(r.cle) % 2 === 0 ? String(Number(r.cle)) : ''})), {aria: 'CA TTC heure par heure'});
+el.append(h('div', {class: 'ed-cap'}, h('span', {}, 'CA TTC par heure'), h('span', {}, 'pic à ' + (pk.texte || '—') + ' · ', h('span', mk('j1', 'heure', pk.cle), eur(pk.valeur)))));
+const pan = D.list('cren_panier');
+if (pan.length) el.append(h('div', {style: 'font-size:13px;margin-top:8px'}, 'Panier moyen : ', ...pan.flatMap((p, i) => [i ? ' · ' : '', p.texte + ' ', h('b', mk('j1', p.bloc, p.cle), eur(p.valeur, 2))])));
+});
+dash.draw('j1-cat', (el) => { const D = load('j1'); if (!guard(el, D)) return; el.replaceChildren(hrows('j1', D.list('cat'))); });
+dash.draw('j1-top-l', (el) => { const D = load('j1'); if (!guard(el, D)) return; el.replaceChildren(plist('j1', D.list('top'))); });
+dash.draw('j1-mois-p', (el) => {
+const D = load('j1'); if (!guard(el, D)) return;
+const c = D.get('mois', 'ca_ht'), e = D.get('mois', 'ecart'), o = D.get('mois', 'objectif_mois'), p = D.get('mois', 'progression'), a = D.get('mois', 'attendu');
+el.replaceChildren(
+h('div', {style: 'font-size:14px;margin-bottom:8px'}, h('b', mk('j1', 'mois', 'ca_ht'), eur(c.valeur)), ' HT cumulés en ' + (c.texte || '') + ' · ',
+h('b', {class: okc(e.valeur), ...mk('j1', 'mois', 'ecart')}, pct(e.valeur)), ' vs objectif à date'),
+h('div', {class: 'ed-progbar'}, h('div', {style: 'width:' + Math.min(100, p.valeur) + '%'})),
+h('div', {class: 'ed-cap'}, h('span', {}, h('span', mk('j1', 'mois', 'progression'), Math.round(p.valeur) + ' %'), ' de l\'objectif du mois (', h('span', mk('j1', 'mois', 'objectif_mois'), eur(o.valeur)), ' HT)'),
+h('span', {}, 'attendu à date : ', h('span', mk('j1', 'mois', 'attendu'), Math.round(a.valeur) + ' %'))));
+const pm = D.get('pointmort', 'atteint');
+if (pm.cle) el.append(h('div', {class: 'ed-box'}, 'Point mort du mois (', h('span', mk('j1', 'pointmort', 'atteint', 'ref'), eur(pm.ref)), ' HT) : ',
+pm.valeur == null ? ['pas encore atteint, il manque ', h('b', mk('j1', 'pointmort', 'atteint', 'ecart'), eur(pm.ecart))] : ['atteint le ', h('b', mk('j1', 'pointmort', 'atteint'), num(pm.valeur) + 'e jour'), ' (' + pm.texte + ')']));
+});
+dash.draw('j1-pay', (el) => { const D = load('j1'); if (!guard(el, D)) return; el.replaceChildren(hrows('j1', D.list('pay'), {color: 'var(--ed-brass)'})); });
+// ---------- MENSUEL
+dash.draw('m-hero', (el) => {
+const D = load('mensuel'); if (!guard(el, D)) return;
+const g = (c) => D.get('entete', c);
+el.replaceChildren(
+h('div', {class: 'ed-hero-k'}, g('periode').texte + ' · ', h('span', mk('mensuel', 'entete', 'periode', 'qte'), num(g('periode').qte)), ' jours ouverts'),
+h('div', {class: 'ed-hero-v'}, h('span', mk('mensuel', 'entete', 'ca_ht'), eur(g('ca_ht').valeur)), ' ', h('small', {}, 'HT')),
+h('div', {class: 'ed-hero-s'}, h('span', mk('mensuel', 'entete', 'ca_ttc'), eur(g('ca_ttc').valeur)), ' TTC · objectif du mois ', h('span', mk('mensuel', 'entete', 'objectif'), eur(g('objectif').valeur)), ' HT'),
+h('div', {class: 'ed-chips'}, chip('mensuel', 'entete', 'vs_objectif', g('vs_objectif').valeur, 'vs objectif'),
+chip('mensuel', 'entete', 'vs_m1', g('vs_m1').valeur, 'vs ' + g('vs_m1').texte), chip('mensuel', 'entete', 'vs_n1', g('vs_n1').valeur, 'vs ' + g('vs_n1').texte)));
+});
+const brefDraw = (ds) => (el) => { const D = load(ds); if (!guard(el, D)) return; el.replaceChildren(...D.list('bref').slice(0, 3).map((r) => h('li', {}, r.texte))); };
+dash.draw('m-bref-l', brefDraw('mensuel'));
+dash.draw('m-tiles', (el) => {
+const D = load('mensuel'); if (!guard(el, D)) return;
+const t = D.get('kpi', 'tickets'), p = D.get('kpi', 'panier'), c = D.get('kpi', 'ca_jour'), a = D.get('kpi', 'atteint');
+const m = (c2, f) => mk('mensuel', 'kpi', c2, f);
+el.replaceChildren(
+tile('Tickets', h('span', m('tickets'), num(t.valeur)), [h('span', m('tickets', 'ecart'), pct(t.ecart)), ' vs M-1 · ', h('span', m('tickets', 'ref'), pct(t.ref)), ' vs N-1']),
+tile('Panier moyen', [h('span', m('panier'), eur(p.valeur, 2)), ' TTC'], [h('span', m('panier', 'ecart'), pct(p.ecart)), ' vs M-1 · ', h('span', m('panier', 'ref'), pct(p.ref)), ' vs N-1']),
+tile('CA moyen / jour', [h('span', m('ca_jour'), eur(c.valeur)), ' HT'], ['objectif ', h('span', m('ca_jour', 'ref'), eur(c.ref))]),
+tile('Objectif atteint le', a.valeur == null ? 'Non atteint' : [h('span', m('atteint'), num(a.valeur)), 'e jour'], a.texte || ''),
+pmTile('mensuel', D, 'Point mort atteint le'), rainTile('mensuel', D));
+});
+dash.draw('m-jours', (el) => {
+const D = load('mensuel'); if (!guard(el, D)) return;
+const js = D.list('jour');
+const avg = js.reduce((s, r) => s + r.valeur, 0) / (js.length || 1);
+const top3 = [...js].sort((a, b) => b.valeur - a.valeur).slice(0, 3);
+const isTop = (r) => top3.includes(r);
+columns(el, js.map((r) => ({v: r.valeur, color: isTop(r) ? 'var(--ed-brass)' : (r.valeur >= avg ? 'var(--ed-green)' : 'var(--ed-soft)'),
+top: isTop(r) ? (Math.round(r.valeur / 100) / 10).toLocaleString('fr-FR') + 'k' : null,
+rain: r.flag === 'pluie',
+tip: r.texte + '. ' + Number(r.cle) + ' · ' + eur(r.valeur) + ' HT (objectif ' + eur(r.ref) + ')' + (r.flag === 'pluie' ? ' · pluie' : ''), tick: r.texte === 'ven' ? String(Number(r.cle)) : ''})), {aria: 'CA HT jour par jour', rain: js.some((r) => r.flag)});
+el.append(h('p', {class: 'ed-small'}, 'CA HT par jour ouvert. Vert foncé : au-dessus de la moyenne du mois (' + eur(avg) + '). Point bleu : jour de pluie. Chiffres sous l\'axe : les vendredis.'));
+});
+const JOURS = {lun: 'Lundi', mar: 'Mardi', mer: 'Mercredi', jeu: 'Jeudi', ven: 'Vendredi', sam: 'Samedi', dim: 'Dimanche'};
+dash.draw('m-top3-l', (el) => {
+const D = load('mensuel'); if (!guard(el, D)) return;
+const mois = ((D.get('entete', 'periode').texte || '').split(' ')[0] || '').toLowerCase();
+const top3 = [...D.list('jour')].sort((a, b) => b.valeur - a.valeur).slice(0, 3);
+const g = h('div', {class: 'ed-tbl', style: 'grid-template-columns:24px minmax(0,1fr) max-content max-content;column-gap:12px;font-size:14px'});
+top3.forEach((r, i) => {
+const m = (f) => mk('mensuel', 'jour', r.cle, f);
+g.append(h('div', {class: 'l', style: 'font-weight:700;color:var(--ed-brass)'}, String(i + 1)),
+h('div', {class: 'l'}, (JOURS[r.texte] || r.texte) + ' ' + Number(r.cle) + ' ' + mois, r.flag === 'pluie' ? h('span', {class: 'ed-mut', style: 'font-size:12px'}, ' · pluie') : null),
+h('div', {style: 'font-weight:700'}, h('span', m(), eur(r.valeur)), ' HT'),
+h('div', {class: okc(r.valeur - r.ref), style: 'font-size:12px;font-weight:700'}, pct((r.valeur / r.ref - 1) * 100), h('span', {class: 'ed-mut', style: 'font-weight:400'}, ' vs obj.')));
+});
+el.replaceChildren(g);
+});
+const semDraw = (ds) => (el) => { const D = load(ds); if (!guard(el, D)) return; el.replaceChildren(hrows(ds, D.list('sem'), {ecart: 'pct', suffix: ' HT'}), h('p', {class: 'ed-small'}, 'CA moyen par jour ouvert, et écart avec l\'objectif de ce jour-là.')); };
+dash.draw('m-sem-r', semDraw('mensuel'));
+dash.draw('m-cren-h', (el) => { const D = load('mensuel'); if (!guard(el, D)) return; el.replaceChildren(heat('mensuel', D)); });
+dash.draw('m-mix-r', (el) => { const D = load('mensuel'); if (!guard(el, D)) return; el.replaceChildren(hrows('mensuel', D.list('mix'), {ecart: 'pts'}), h('p', {class: 'ed-small'}, 'CA HT, part du total, et évolution de la part vs le mois précédent.')); });
+dash.draw('m-top-l', (el) => { const D = load('mensuel'); if (!guard(el, D)) return; el.replaceChildren(plist('mensuel', D.list('top'))); });
+dash.draw('m-phares-t', (el) => { const D = load('mensuel'); if (!guard(el, D)) return; el.replaceChildren(phares('mensuel', D.list('phare'), 'vs M-1')); });
+dash.draw('m-vend-r', (el) => { const D = load('mensuel'); if (!guard(el, D)) return; el.replaceChildren(hrows('mensuel', D.list('vend'), {color: 'var(--ed-brass)', suffix: ' TTC'})); });
+dash.draw('m-pay', (el) => { const D = load('mensuel'); if (!guard(el, D)) return; el.replaceChildren(hrows('mensuel', D.list('pay'), {color: 'var(--ed-brass)'})); });
+dash.draw('m-annee-p', (el) => {
+const D = load('mensuel'); if (!guard(el, D)) return;
+const g = (c) => D.get('annee', c); const m = (c) => mk('mensuel', 'annee', c);
+el.replaceChildren(
+h('div', {style: 'font-size:14px;margin-bottom:8px'}, h('b', m('cumul'), eur(g('cumul').valeur)), ' HT cumulés · ', h('b', {class: okc(g('ecart').valeur), ...m('ecart')}, pct(g('ecart').valeur)), ' vs objectif à date'),
+h('div', {class: 'ed-progbar'}, h('div', {style: 'width:' + Math.min(100, g('progression').valeur) + '%'})),
+h('div', {class: 'ed-cap'}, h('span', {}, h('span', m('progression'), Math.round(g('progression').valeur) + ' %'), ' de l\'objectif annuel (', h('span', m('objectif_an'), eur(g('objectif_an').valeur)), ' HT)'),
+h('span', {}, 'attendu à date : ', h('span', m('attendu'), Math.round(g('attendu').valeur) + ' %'))),
+h('div', {class: 'ed-box'}, 'Projection fin d\'année à ce rythme : ', h('b', m('projection'), eur(g('projection').valeur)), h('b', {}, ' HT')));
+});
+// ---------- ANNUEL
+dash.draw('a-hero', (el) => {
+const D = load('annuel'); if (!guard(el, D)) return;
+const g = (c) => D.get('entete', c); const m = (c) => mk('annuel', 'entete', c);
+el.replaceChildren(
+h('div', {class: 'ed-hero-k'}, g('periode').texte + ' · ', h('span', mk('annuel', 'entete', 'periode', 'qte'), num(g('periode').qte)), ' jours ouverts'),
+h('div', {class: 'ed-hero-v'}, h('span', m('cumul'), eur(g('cumul').valeur)), ' ', h('small', {}, 'HT')),
+h('div', {class: 'ed-hero-s'}, 'objectif à date ', h('span', m('objectif_date'), eur(g('objectif_date').valeur)), ' HT · objectif annuel ', h('span', m('objectif_an'), eur(g('objectif_an').valeur)), ' HT'),
+h('div', {class: 'ed-chips'}, chip('annuel', 'entete', 'vs_objectif', g('vs_objectif').valeur, 'vs objectif à date'), chip('annuel', 'entete', 'vs_n1', g('vs_n1').valeur, 'vs ' + g('vs_n1').texte)),
+h('div', {class: 'ed-prog'}, h('div', {style: 'width:' + Math.min(100, g('progression').valeur) + '%'})),
+h('div', {class: 'ed-hero-f'}, h('span', m('progression'), Math.round(g('progression').valeur) + ' %'), ' de l\'objectif annuel · attendu à date : ', h('span', m('attendu'), Math.round(g('attendu').valeur) + ' %'),
+' · projection fin d\'année : ', h('b', m('projection'), eur(g('projection').valeur)), h('b', {}, ' HT')));
+});
+dash.draw('a-bref-l', brefDraw('annuel'));
+dash.draw('a-tiles', (el) => {
+const D = load('annuel'); if (!guard(el, D)) return;
+const t = D.get('kpi', 'tickets'), p = D.get('kpi', 'panier'), bm = D.get('kpi', 'best_mois'), bj = D.get('kpi', 'best_jour');
+const m = (c, f) => mk('annuel', 'kpi', c, f);
+el.replaceChildren(
+tile('Tickets', h('span', m('tickets'), num(t.valeur)), [h('span', m('tickets', 'ecart'), pct(t.ecart)), ' vs N-1']),
+tile('Panier moyen', [h('span', m('panier'), eur(p.valeur, 2)), ' TTC'], [h('span', m('panier', 'ecart'), pct(p.ecart)), ' vs N-1']),
+tile('Meilleur mois', bm.texte, [h('span', m('best_mois'), eur(bm.valeur)), ' HT · ', h('span', {class: okc(bm.ecart), ...m('best_mois', 'ecart')}, pct(bm.ecart)), ' vs obj.']),
+tile('Meilleur jour', bj.texte, [h('span', m('best_jour'), eur(bj.valeur)), ' HT']),
+pmTile('annuel', D, 'Point mort annuel atteint le', true), rainTile('annuel', D));
+});
+dash.draw('a-mois-c', (el) => {
+const D = load('annuel'); if (!guard(el, D)) return;
+const ms = D.list('mois');
+columns(el, ms.map((r) => ({v: r.valeur, v2: r.ref, color: r.valeur >= r.ref ? 'var(--ed-green)' : 'var(--ed-coral)', tick: r.texte.slice(0, 1),
+tip: r.texte + ' · ' + (r.valeur == null ? 'objectif ' + eur(r.ref) : eur(r.valeur) + ' HT (' + pct(r.ecart) + ' vs obj.)')})), {pair: true, aria: 'CA HT mois par mois face à l\'objectif'});
+el.append(h('div', {class: 'ed-legend'}, h('span', {}, h('i', {style: 'background:var(--ed-pale)'}), 'objectif'),
+h('span', {}, h('i', {style: 'background:var(--ed-green)'}), 'réalisé ≥ objectif'), h('span', {}, h('i', {style: 'background:var(--ed-coral)'}), 'réalisé < objectif')));
+});
+dash.draw('a-mois-t', (el) => {
+const D = load('annuel'); if (!guard(el, D)) return;
+const g = h('div', {class: 'ed-tbl', style: 'grid-template-columns:minmax(0,1fr) repeat(4,max-content);column-gap:14px'});
+g.append(h('div', {class: 'h l'}, 'Mois'), h('div', {class: 'h'}, 'CA HT'), h('div', {class: 'h'}, 'vs obj.'), h('div', {class: 'h'}, 'Tickets'), h('div', {class: 'h'}, 'Panier TTC'));
+for (const r of D.list('mois').filter((r) => r.valeur != null)) {
+const m = (f) => mk('annuel', 'mois', r.cle, f);
+g.append(h('div', {class: 'l'}, r.texte), h('div', m(), eur(r.valeur)), h('div', {class: okc(r.ecart), style: 'font-weight:700', ...m('ecart')}, pct(r.ecart)),
+h('div', m('qte'), num(r.qte)), h('div', m('panier'), eur(r.panier, 2)));
+}
+el.replaceChildren(g);
+});
+dash.draw('a-sem-r', semDraw('annuel'));
+dash.draw('a-cren-h', (el) => { const D = load('annuel'); if (!guard(el, D)) return; el.replaceChildren(heat('annuel', D)); });
+dash.draw('a-mix-r', (el) => { const D = load('annuel'); if (!guard(el, D)) return; el.replaceChildren(hrows('annuel', D.list('mix'), {ecart: 'pts'}), h('p', {class: 'ed-small'}, 'CA HT de l\'année, part du total, et évolution de la part vs l\'an dernier à la même date.')); });
+dash.draw('a-top-l', (el) => { const D = load('annuel'); if (!guard(el, D)) return; el.replaceChildren(plist('annuel', D.list('top'))); });
+dash.draw('a-phares-t', (el) => { const D = load('annuel'); if (!guard(el, D)) return; el.replaceChildren(phares('annuel', D.list('phare'), '3 mois / 3 préc.')); });
+dash.draw('a-vend-r', (el) => { const D = load('annuel'); if (!guard(el, D)) return; el.replaceChildren(hrows('annuel', D.list('vend'), {color: 'var(--ed-brass)', suffix: ' TTC'})); });
+dash.draw('a-pay', (el) => { const D = load('annuel'); if (!guard(el, D)) return; el.replaceChildren(hrows('annuel', D.list('pay'), {color: 'var(--ed-brass)'})); });
+// ---------- onglets
+const tabs = () => [...document.querySelectorAll('.ed-tab[data-tab]')];
+const secs = () => [...document.querySelectorAll('.ed-sec')];
+function open(id) {
+if (!secs().some((s) => s.id === id)) id = 'j1';
+for (const s of secs()) s.hidden = s.id !== id;
+for (const t of tabs()) t.setAttribute('aria-selected', String(t.dataset.tab === id));
+try { dash.setLink(id); } catch (e) {}
+}
+for (const t of tabs()) t.addEventListener('click', () => open(t.dataset.tab));
+const start = (location.hash || '').slice(1);
+if (start) open(start);
+let before = null;
+window.addEventListener('beforeprint', () => { if (before) return; before = secs().map((s) => s.hidden); for (const s of secs()) s.hidden = false; });
+window.addEventListener('afterprint', () => { if (!before) return; secs().forEach((s, i) => { s.hidden = before[i]; }); before = null; });
+}
+</script>
+<script>
+(async function(){
+var ED = window.__ED, KEY = 'ed_pilotage_key';
+var b64 = function(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); };
+var tob64 = function(u){ var s=''; new Uint8Array(u).forEach(function(b){ s+=String.fromCharCode(b); }); return btoa(s); };
+var store = {
+get: function(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e) { return null; } },
+set: function(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e) {} },
+del: function(){ try { localStorage.removeItem(KEY); } catch(e) {} }
+};
+var box;
+try { document.getElementById('lglogo').src = document.querySelector('#app .ed-logo').src; } catch(e) {}
+async function load(){ var r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) throw new Error('data'); return r.json(); }
+async function keyFromPw(pw, salt, iter){
+var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+return crypto.subtle.deriveKey({name:'PBKDF2', salt:salt, iterations:iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, true, ['decrypt']);
+}
+async function decrypt(key){
+var plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(box.iv)}, key, b64(box.ct));
+var txt = await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+return JSON.parse(txt);
+}
+function show(payload){
+ED.data = payload;
+document.getElementById('maj').textContent = payload.maj || '';
+document.getElementById('login').hidden = true;
+document.getElementById('app').hidden = false;
+ED.run();
+document.querySelectorAll('#app .ed-sec').forEach(function(s){ new MutationObserver(ED.run).observe(s, {attributes:true, attributeFilter:['hidden']}); });
+var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(ED.run, 150); });
+}
+function askPw(msg){ document.getElementById('login').hidden = false; document.getElementById('app').hidden = true; document.getElementById('err').textContent = msg || ''; }
+try { box = await load(); } catch(e) { askPw('Données indisponibles pour le moment.'); return; }
+var saved = store.get();
+if (saved && saved.salt === box.salt) {
+try { var k = await crypto.subtle.importKey('raw', b64(saved.k), 'AES-GCM', true, ['decrypt']); show(await decrypt(k)); }
+catch(e) { store.del(); askPw(''); }
+} else { askPw(''); }
+document.getElementById('lgf').addEventListener('submit', async function(ev){
+ev.preventDefault();
+var btn = ev.target.querySelector('button'); btn.disabled = true; document.getElementById('err').textContent = '';
+try {
+var key = await keyFromPw(document.getElementById('pw').value, b64(box.salt), box.iter);
+var payload = await decrypt(key);
+if (document.getElementById('rem').checked) store.set({salt: box.salt, k: tob64(await crypto.subtle.exportKey('raw', key))});
+show(payload);
+} catch(e) { document.getElementById('err').textContent = 'Mot de passe incorrect.'; }
+btn.disabled = false;
+});
+document.getElementById('out').addEventListener('click', function(){ store.del(); location.reload(); });
+})();
+</script>
+</body></html>
