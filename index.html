@@ -188,8 +188,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);o
 <div class="ed-chart" data-draw="j1-heures" data-source="j1"></div>
 <h2 class="ed-h2" id="j1-mix">Mix catégories</h2>
 <div data-draw="j1-cat" data-source="j1"></div>
-<h2 class="ed-h2" id="j1-top">Top 5 produits</h2>
-<div data-draw="j1-top-l" data-source="j1"></div>
+<h2 class="ed-h2" id="j1-top">Top 5 boissons</h2>
+<div data-draw="j1-top-b" data-source="j1"></div>
+<h2 class="ed-h2" id="j1-topc">Top 3 cuisine</h2>
+<div data-draw="j1-top-c" data-source="j1"></div>
 <h2 class="ed-h2" id="j1-mois">Mois en cours</h2>
 <div data-draw="j1-mois-p" data-source="j1"></div>
 <h2 class="ed-h2" id="j1-enc">Encaissements</h2>
@@ -210,8 +212,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);o
 <div data-draw="m-cren-h" data-source="mensuel"></div>
 <h2 class="ed-h2" id="m-mix">Mix catégories</h2>
 <div data-draw="m-mix-r" data-source="mensuel"></div>
-<h2 class="ed-h2" id="m-top">Top 10 produits</h2>
-<div data-draw="m-top-l" data-source="mensuel"></div>
+<h2 class="ed-h2" id="m-top">Top 10 boissons</h2>
+<div data-draw="m-top-b" data-source="mensuel"></div>
+<h2 class="ed-h2" id="m-topc">Top 3 cuisine</h2>
+<div data-draw="m-top-c" data-source="mensuel"></div>
 <h2 class="ed-h2" id="m-phares">Produits phares en retrait</h2>
 <div data-draw="m-phares-t" data-source="mensuel"></div>
 <p class="ed-small">Les 5 produits les moins vendus parmi les produits phares (boissons et cuisine), avec leur évolution vs le mois précédent.</p>
@@ -238,8 +242,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);o
 <div data-draw="a-cren-h" data-source="annuel"></div>
 <h2 class="ed-h2" id="a-mix">Mix catégories</h2>
 <div data-draw="a-mix-r" data-source="annuel"></div>
-<h2 class="ed-h2" id="a-top">Top 10 produits de l'année</h2>
-<div data-draw="a-top-l" data-source="annuel"></div>
+<h2 class="ed-h2" id="a-top">Top 10 boissons de l'année</h2>
+<div data-draw="a-top-b" data-source="annuel"></div>
+<h2 class="ed-h2" id="a-topc">Top 3 cuisine de l'année</h2>
+<div data-draw="a-top-c" data-source="annuel"></div>
 <h2 class="ed-h2" id="a-phares">Produits phares en retrait</h2>
 <div data-draw="a-phares-t" data-source="annuel"></div>
 <p class="ed-small">Les 5 produits les moins vendus parmi les produits phares, avec leur évolution sur les 3 derniers mois vs les 3 précédents.</p>
@@ -333,7 +339,7 @@ return g;
 function plist(ds, items) {
 const g = h('div', {class: 'ed-list'});
 for (const r of items) {
-g.append(h('span', {class: 'n'}, r.cle), h('span', {}, r.texte),
+g.append(h('span', {class: 'n'}, String(items.indexOf(r) + 1)), h('span', {}, r.texte),
 h('span', {class: 'v'}, '×', h('span', mk(ds, r.bloc, r.cle, 'qte'), num(r.qte)), ' · ', h('span', mk(ds, r.bloc, r.cle), eur(r.valeur))));
 }
 return g;
@@ -439,7 +445,9 @@ const pan = D.list('cren_panier');
 if (pan.length) el.append(h('div', {style: 'font-size:13px;margin-top:8px'}, 'Panier moyen : ', ...pan.flatMap((p, i) => [i ? ' · ' : '', p.texte + ' ', h('b', mk('j1', p.bloc, p.cle), eur(p.valeur, 2))])));
 });
 dash.draw('j1-cat', (el) => { const D = load('j1'); if (!guard(el, D)) return; el.replaceChildren(hrows('j1', D.list('cat'))); });
-dash.draw('j1-top-l', (el) => { const D = load('j1'); if (!guard(el, D)) return; el.replaceChildren(plist('j1', D.list('top'))); });
+const tops = (ds, fam, n) => (el) => { const D = load(ds); if (!guard(el, D)) return; const L = D.list('top').filter((r) => (r.flag || 'boisson') === fam).slice(0, n); el.replaceChildren(L.length ? plist(ds, L) : h('p', {class: 'ed-small', style: 'margin:0'}, 'Aucune vente.')); };
+dash.draw('j1-top-b', tops('j1', 'boisson', 5));
+dash.draw('j1-top-c', tops('j1', 'cuisine', 3));
 dash.draw('j1-mois-p', (el) => {
 const D = load('j1'); if (!guard(el, D)) return;
 const c = D.get('mois', 'ca_ht'), e = D.get('mois', 'ecart'), o = D.get('mois', 'objectif_mois'), p = D.get('mois', 'progression'), a = D.get('mois', 'attendu');
@@ -509,7 +517,8 @@ const semDraw = (ds) => (el) => { const D = load(ds); if (!guard(el, D)) return;
 dash.draw('m-sem-r', semDraw('mensuel'));
 dash.draw('m-cren-h', (el) => { const D = load('mensuel'); if (!guard(el, D)) return; el.replaceChildren(heat('mensuel', D)); });
 dash.draw('m-mix-r', (el) => { const D = load('mensuel'); if (!guard(el, D)) return; el.replaceChildren(hrows('mensuel', D.list('mix'), {ecart: 'pts'}), h('p', {class: 'ed-small'}, 'CA HT, part du total, et évolution de la part vs le mois précédent.')); });
-dash.draw('m-top-l', (el) => { const D = load('mensuel'); if (!guard(el, D)) return; el.replaceChildren(plist('mensuel', D.list('top'))); });
+dash.draw('m-top-b', tops('mensuel', 'boisson', 10));
+dash.draw('m-top-c', tops('mensuel', 'cuisine', 3));
 dash.draw('m-phares-t', (el) => { const D = load('mensuel'); if (!guard(el, D)) return; el.replaceChildren(phares('mensuel', D.list('phare'), 'vs M-1')); });
 dash.draw('m-vend-r', (el) => { const D = load('mensuel'); if (!guard(el, D)) return; el.replaceChildren(hrows('mensuel', D.list('vend'), {color: 'var(--ed-brass)', suffix: ' TTC'})); });
 dash.draw('m-pay', (el) => { const D = load('mensuel'); if (!guard(el, D)) return; el.replaceChildren(hrows('mensuel', D.list('pay'), {color: 'var(--ed-brass)'})); });
@@ -570,7 +579,8 @@ el.replaceChildren(g);
 dash.draw('a-sem-r', semDraw('annuel'));
 dash.draw('a-cren-h', (el) => { const D = load('annuel'); if (!guard(el, D)) return; el.replaceChildren(heat('annuel', D)); });
 dash.draw('a-mix-r', (el) => { const D = load('annuel'); if (!guard(el, D)) return; el.replaceChildren(hrows('annuel', D.list('mix'), {ecart: 'pts'}), h('p', {class: 'ed-small'}, 'CA HT de l\'année, part du total, et évolution de la part vs l\'an dernier à la même date.')); });
-dash.draw('a-top-l', (el) => { const D = load('annuel'); if (!guard(el, D)) return; el.replaceChildren(plist('annuel', D.list('top'))); });
+dash.draw('a-top-b', tops('annuel', 'boisson', 10));
+dash.draw('a-top-c', tops('annuel', 'cuisine', 3));
 dash.draw('a-phares-t', (el) => { const D = load('annuel'); if (!guard(el, D)) return; el.replaceChildren(phares('annuel', D.list('phare'), '3 mois / 3 préc.')); });
 dash.draw('a-vend-r', (el) => { const D = load('annuel'); if (!guard(el, D)) return; el.replaceChildren(hrows('annuel', D.list('vend'), {color: 'var(--ed-brass)', suffix: ' TTC'})); });
 dash.draw('a-pay', (el) => { const D = load('annuel'); if (!guard(el, D)) return; el.replaceChildren(hrows('annuel', D.list('pay'), {color: 'var(--ed-brass)'})); });
