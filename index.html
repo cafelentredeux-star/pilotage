@@ -64,6 +64,12 @@
 .ed-rows .bar{height:12px;border-radius:6px}
 .ed-rows .v{font-size:12px;color:var(--color-fg-muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ed-rows .e{font-size:12px;font-weight:700;text-align:right;white-space:nowrap}
+.ed-topgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:640px){.ed-topgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ed-topcard{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px;padding:12px 14px}
+.ed-tophd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--ed-green);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--color-border-line)}
+.ed-tophd svg{width:20px;height:20px;flex:none}
+.ed-tophd small{margin-left:auto;font-weight:500;font-size:12px;color:var(--color-fg-muted)}
 .ed-list{display:grid;grid-template-columns:20px minmax(0,1fr) max-content;gap:6px 6px;font-size:14px}
 .ed-list .n{color:var(--color-fg-muted);font-size:12px}
 .ed-list .v{color:var(--color-fg-muted);font-size:12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -130,6 +136,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);o
 .ed-hero{border-radius:20px!important;padding:20px!important}
 .ed-hero-v{font-family:var(--display)}
 .ed-tiles{gap:10px!important;margin-top:12px!important}
+.ed-topcard{border:0!important;border-radius:16px!important}
 .ed-tile{border:0!important;border-radius:16px!important;padding:14px!important}
 .ed-tile-v{font-family:var(--display)}
 .ed-h2{font:700 19px/1.2 var(--display)!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--ink)!important;margin:28px 4px 10px!important}
@@ -188,10 +195,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);o
 <div class="ed-chart" data-draw="j1-heures" data-source="j1"></div>
 <h2 class="ed-h2" id="j1-mix">Mix catégories</h2>
 <div data-draw="j1-cat" data-source="j1"></div>
-<h2 class="ed-h2" id="j1-top">Top 5 boissons</h2>
-<div data-draw="j1-top-b" data-source="j1"></div>
-<h2 class="ed-h2" id="j1-topc">Top 3 cuisine</h2>
-<div data-draw="j1-top-c" data-source="j1"></div>
+<h2 class="ed-h2" id="j1-top">Top produits</h2>
+<div class="ed-topgrid">
+<div class="ed-topcard" id="j1-top-boissons"><div class="ed-tophd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1.2 15.2a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8z"/><path d="M7.4 8h9.2"/></svg><span>Boissons</span><small>top 5</small></div><div data-draw="j1-top-b" data-source="j1"></div></div>
+<div class="ed-topcard" id="j1-top-cuisine"><div class="ed-tophd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/><path d="M3 4v5M5 4v5M4 9v11M20 4c-1.5 1.5-1.5 5 0 6v10"/></svg><span>Cuisine</span><small>top 3</small></div><div data-draw="j1-top-c" data-source="j1"></div></div>
+</div>
 <h2 class="ed-h2" id="j1-mois">Mois en cours</h2>
 <div data-draw="j1-mois-p" data-source="j1"></div>
 <h2 class="ed-h2" id="j1-enc">Encaissements</h2>
@@ -212,10 +220,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);o
 <div data-draw="m-cren-h" data-source="mensuel"></div>
 <h2 class="ed-h2" id="m-mix">Mix catégories</h2>
 <div data-draw="m-mix-r" data-source="mensuel"></div>
-<h2 class="ed-h2" id="m-top">Top 10 boissons</h2>
-<div data-draw="m-top-b" data-source="mensuel"></div>
-<h2 class="ed-h2" id="m-topc">Top 3 cuisine</h2>
-<div data-draw="m-top-c" data-source="mensuel"></div>
+<h2 class="ed-h2" id="m-top">Top produits</h2>
+<div class="ed-topgrid">
+<div class="ed-topcard" id="m-top-boissons"><div class="ed-tophd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1.2 15.2a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8z"/><path d="M7.4 8h9.2"/></svg><span>Boissons</span><small>top 10</small></div><div data-draw="m-top-b" data-source="mensuel"></div></div>
+<div class="ed-topcard" id="m-top-cuisine"><div class="ed-tophd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/><path d="M3 4v5M5 4v5M4 9v11M20 4c-1.5 1.5-1.5 5 0 6v10"/></svg><span>Cuisine</span><small>top 3</small></div><div data-draw="m-top-c" data-source="mensuel"></div></div>
+</div>
 <h2 class="ed-h2" id="m-phares">Produits phares en retrait</h2>
 <div data-draw="m-phares-t" data-source="mensuel"></div>
 <p class="ed-small">Les 5 produits les moins vendus parmi les produits phares (boissons et cuisine), avec leur évolution vs le mois précédent.</p>
@@ -242,10 +251,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);o
 <div data-draw="a-cren-h" data-source="annuel"></div>
 <h2 class="ed-h2" id="a-mix">Mix catégories</h2>
 <div data-draw="a-mix-r" data-source="annuel"></div>
-<h2 class="ed-h2" id="a-top">Top 10 boissons de l'année</h2>
-<div data-draw="a-top-b" data-source="annuel"></div>
-<h2 class="ed-h2" id="a-topc">Top 3 cuisine de l'année</h2>
-<div data-draw="a-top-c" data-source="annuel"></div>
+<h2 class="ed-h2" id="a-top">Top produits de l'année</h2>
+<div class="ed-topgrid">
+<div class="ed-topcard" id="a-top-boissons"><div class="ed-tophd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1.2 15.2a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8z"/><path d="M7.4 8h9.2"/></svg><span>Boissons</span><small>top 10</small></div><div data-draw="a-top-b" data-source="annuel"></div></div>
+<div class="ed-topcard" id="a-top-cuisine"><div class="ed-tophd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/><path d="M3 4v5M5 4v5M4 9v11M20 4c-1.5 1.5-1.5 5 0 6v10"/></svg><span>Cuisine</span><small>top 3</small></div><div data-draw="a-top-c" data-source="annuel"></div></div>
+</div>
 <h2 class="ed-h2" id="a-phares">Produits phares en retrait</h2>
 <div data-draw="a-phares-t" data-source="annuel"></div>
 <p class="ed-small">Les 5 produits les moins vendus parmi les produits phares, avec leur évolution sur les 3 derniers mois vs les 3 précédents.</p>
