@@ -644,7 +644,14 @@ get: function(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e) 
 set: function(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e) {} },
 del: function(){ try { localStorage.removeItem(KEY); } catch(e) {} }
 };
-var box;
+var box, SHELL_V = '271ed6d23a';
+// Nouvelle version de l'app publiée ? On recharge la page une fois (l'iPhone garde sinon l'ancienne en mémoire).
+async function newShell(){
+try { var r = await fetch('version.json?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) return false;
+var v = (await r.json()).v, tried = null; if (!v || v === SHELL_V) return false;
+try { tried = sessionStorage.getItem('ed_v'); sessionStorage.setItem('ed_v', v); } catch(e) {}
+if (tried === v) return false; location.replace(location.pathname + '?v=' + v); return true; } catch(e) { return false; }
+}
 async function load(){ var r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) throw new Error('data'); return r.json(); }
 async function keyFromPw(pw, salt, iter){
 var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
@@ -671,6 +678,7 @@ var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTim
 function askPw(msg){ document.getElementById('login').hidden = false; document.getElementById('app').hidden = true; document.getElementById('err').textContent = msg || ''; }
 async function refresh(){
 var b = document.getElementById('refresh'); b.classList.add('spin');
+if (await newShell()) return;
 try { box = await load(); if (curKey) show(await decrypt(curKey)); } catch(e) { store.del(); location.reload(); }
 setTimeout(function(){ b.classList.remove('spin'); }, 400);
 }
@@ -694,6 +702,7 @@ show(payload);
 } catch(e) { document.getElementById('err').textContent = 'Mot de passe incorrect.'; }
 btn.disabled = false;
 });
+if (await newShell()) return;
 try { box = await load(); } catch(e) { askPw('Données indisponibles pour le moment.'); return; }
 var saved = store.get();
 if (saved && saved.salt === box.salt) {
