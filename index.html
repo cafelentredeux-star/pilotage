@@ -38,6 +38,11 @@
 .ed-prog{height:10px;background:rgba(255,255,255,.2);border-radius:5px;overflow:hidden;margin-top:12px}
 .ed-prog>div{height:100%;background:#fff}
 .ed-hero-f{font-size:12px;opacity:.88;margin-top:6px}
+.ed-land{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.12)}
+.ed-land-k{font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.ed-land-v{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:2px}
+.ed-land-v>b{font-size:24px;font-variant-numeric:tabular-nums}
+.ed-land-f{font-size:12px;opacity:.85;margin-top:4px}
 .ed-h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ed-green);margin:26px 0 10px}
 .ed-bref{margin:0;padding-left:18px;font-size:15px;line-height:1.45}
 .ed-bref li{margin:0 0 6px}
@@ -180,7 +185,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);o
 <div>
 <img class="ed-logo" src="data:image/png;base64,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" alt="L'entre-Deux" width="900" height="162">
 <h1 class="ed-title" id="titre">Pilotage du bar</h1>
-<p class="ed-note">Exemple avec des chiffres fictifs (vus le 1er octobre 2027). Les vrais chiffres Lightspeed remplaceront l'exemple dès l'ouverture.</p>
+<p class="ed-note">Exemple avec des chiffres fictifs (vus le 16 septembre 2027). Les vrais chiffres Lightspeed remplaceront l'exemple dès l'ouverture.</p>
 </div>
 <div class="ed-tabs" role="tablist" aria-label="Rapport">
 <button class="ed-tab" type="button" role="tab" id="tab-j1" data-tab="j1" aria-selected="true">J+1</button>
@@ -299,6 +304,7 @@ const num = (v) => v == null ? '—' : fNum.format(v);
 const pct = (v) => v == null ? '—' : (Math.round(v) >= 0 ? '+' : '−') + Math.abs(Math.round(v)) + ' %';
 const pts = (v) => Math.round(v) === 0 ? '=' : (v > 0 ? '+' : '−') + Math.abs(Math.round(v)) + ' pt';
 const arrow = (v) => (v >= 0 ? '▲ ' : '▼ ');
+const pct1 = (v) => v == null ? '—' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1).replace('.', ',') + ' %';
 const okc = (v) => v >= 0 ? 'ed-ok' : 'ed-bad';
 function h(tag, attrs, ...kids) {
 const e = document.createElement(tag);
@@ -327,6 +333,17 @@ return false;
 }
 function chip(ds, bloc, cle, v, label) {
 return h('span', {class: 'ed-chip'}, h('b', mk(ds, bloc, cle), arrow(v) + pct(v)), ' ' + label);
+}
+function landing(ds, D, bloc, label, fin) {
+const a = D.get(bloc, 'montant'); if (!a.cle) return null;
+const lo = D.get(bloc, 'bas'), hi = D.get(bloc, 'haut'), m = (c, f) => mk(ds, bloc, c, f);
+const reste = a.qte;
+return h('div', {class: 'ed-land', id: ds + '-' + bloc},
+h('div', {class: 'ed-land-k'}, label),
+h('div', {class: 'ed-land-v'}, h('b', m('montant'), eur(a.valeur)), h('span', {}, 'HT'),
+h('span', {class: 'ed-chip'}, h('b', m('montant', 'ecart'), arrow(a.ecart) + pct1(a.ecart)), ' vs objectif (', h('span', m('montant', 'ref'), eur(a.ref)), ')')),
+h('div', {class: 'ed-land-f'}, reste === 0 ? fin : ['fourchette ', h('span', m('bas'), eur(lo.valeur)), ' – ', h('span', m('haut'), eur(hi.valeur)),
+' · ', h('span', m('montant', 'qte'), num(reste)), ' jours d\'ouverture restants · se précise chaque jour']));
 }
 function tile(label, valueNode, sub) {
 return h('div', {class: 'ed-tile'}, h('div', {class: 'ed-tile-k'}, label), h('div', {class: 'ed-tile-v'}, valueNode), h('div', {class: 'ed-tile-s'}, sub));
@@ -467,6 +484,9 @@ h('b', {class: okc(e.valeur), ...mk('j1', 'mois', 'ecart')}, pct(e.valeur)), ' v
 h('div', {class: 'ed-progbar'}, h('div', {style: 'width:' + Math.min(100, p.valeur) + '%'})),
 h('div', {class: 'ed-cap'}, h('span', {}, h('span', mk('j1', 'mois', 'progression'), Math.round(p.valeur) + ' %'), ' de l\'objectif du mois (', h('span', mk('j1', 'mois', 'objectif_mois'), eur(o.valeur)), ' HT)'),
 h('span', {}, 'attendu à date : ', h('span', mk('j1', 'mois', 'attendu'), Math.round(a.valeur) + ' %'))));
+const at = D.get('att_mois', 'montant');
+if (at.cle) el.append(h('div', {class: 'ed-box'}, 'Atterrissage fin de mois : ', h('b', mk('j1', 'att_mois', 'montant'), eur(at.valeur)), h('b', {}, ' HT'),
+' (', h('b', {class: okc(at.ecart), ...mk('j1', 'att_mois', 'montant', 'ecart')}, pct1(at.ecart)), ' vs objectif)'));
 const pm = D.get('pointmort', 'atteint');
 if (pm.cle) el.append(h('div', {class: 'ed-box'}, 'Point mort du mois (', h('span', mk('j1', 'pointmort', 'atteint', 'ref'), eur(pm.ref)), ' HT) : ',
 pm.valeur == null ? ['pas encore atteint, il manque ', h('b', mk('j1', 'pointmort', 'atteint', 'ecart'), eur(pm.ecart))] : ['atteint le ', h('b', mk('j1', 'pointmort', 'atteint'), num(pm.valeur) + 'e jour'), ' (' + pm.texte + ')']));
@@ -479,9 +499,10 @@ const g = (c) => D.get('entete', c);
 el.replaceChildren(
 h('div', {class: 'ed-hero-k'}, g('periode').texte + ' · ', h('span', mk('mensuel', 'entete', 'periode', 'qte'), num(g('periode').qte)), ' jours ouverts'),
 h('div', {class: 'ed-hero-v'}, h('span', mk('mensuel', 'entete', 'ca_ht'), eur(g('ca_ht').valeur)), ' ', h('small', {}, 'HT')),
-h('div', {class: 'ed-hero-s'}, h('span', mk('mensuel', 'entete', 'ca_ttc'), eur(g('ca_ttc').valeur)), ' TTC · objectif du mois ', h('span', mk('mensuel', 'entete', 'objectif'), eur(g('objectif').valeur)), ' HT'),
+h('div', {class: 'ed-hero-s'}, h('span', mk('mensuel', 'entete', 'ca_ttc'), eur(g('ca_ttc').valeur)), ' TTC · objectif à date ', h('span', mk('mensuel', 'entete', 'objectif'), eur(g('objectif').valeur)), ' HT'),
 h('div', {class: 'ed-chips'}, chip('mensuel', 'entete', 'vs_objectif', g('vs_objectif').valeur, 'vs objectif'),
-chip('mensuel', 'entete', 'vs_m1', g('vs_m1').valeur, 'vs ' + g('vs_m1').texte), chip('mensuel', 'entete', 'vs_n1', g('vs_n1').valeur, 'vs ' + g('vs_n1').texte)));
+chip('mensuel', 'entete', 'vs_m1', g('vs_m1').valeur, 'vs ' + g('vs_m1').texte), chip('mensuel', 'entete', 'vs_n1', g('vs_n1').valeur, 'vs ' + g('vs_n1').texte)),
+landing('mensuel', D, 'att_mois', 'Atterrissage fin de mois', 'Mois terminé : c\'est le CA final.'));
 });
 const brefDraw = (ds) => (el) => { const D = load(ds); if (!guard(el, D)) return; el.replaceChildren(...D.list('bref').slice(0, 3).map((r) => h('li', {}, r.texte))); };
 dash.draw('m-bref-l', brefDraw('mensuel'));
@@ -540,7 +561,8 @@ h('div', {style: 'font-size:14px;margin-bottom:8px'}, h('b', m('cumul'), eur(g('
 h('div', {class: 'ed-progbar'}, h('div', {style: 'width:' + Math.min(100, g('progression').valeur) + '%'})),
 h('div', {class: 'ed-cap'}, h('span', {}, h('span', m('progression'), Math.round(g('progression').valeur) + ' %'), ' de l\'objectif annuel (', h('span', m('objectif_an'), eur(g('objectif_an').valeur)), ' HT)'),
 h('span', {}, 'attendu à date : ', h('span', m('attendu'), Math.round(g('attendu').valeur) + ' %'))),
-h('div', {class: 'ed-box'}, 'Projection fin d\'année à ce rythme : ', h('b', m('projection'), eur(g('projection').valeur)), h('b', {}, ' HT')));
+h('div', {class: 'ed-box'}, 'Atterrissage fin d\'année : ', h('b', m('projection'), eur(g('projection').valeur)), h('b', {}, ' HT'),
+g('projection').ecart == null ? '' : [' (', h('b', {class: okc(g('projection').ecart), ...m('projection', 'ecart')}, pct1(g('projection').ecart)), ' vs objectif)']));
 });
 // ---------- ANNUEL
 dash.draw('a-hero', (el) => {
@@ -552,8 +574,8 @@ h('div', {class: 'ed-hero-v'}, h('span', m('cumul'), eur(g('cumul').valeur)), ' 
 h('div', {class: 'ed-hero-s'}, 'objectif à date ', h('span', m('objectif_date'), eur(g('objectif_date').valeur)), ' HT · objectif annuel ', h('span', m('objectif_an'), eur(g('objectif_an').valeur)), ' HT'),
 h('div', {class: 'ed-chips'}, chip('annuel', 'entete', 'vs_objectif', g('vs_objectif').valeur, 'vs objectif à date'), chip('annuel', 'entete', 'vs_n1', g('vs_n1').valeur, 'vs ' + g('vs_n1').texte)),
 h('div', {class: 'ed-prog'}, h('div', {style: 'width:' + Math.min(100, g('progression').valeur) + '%'})),
-h('div', {class: 'ed-hero-f'}, h('span', m('progression'), Math.round(g('progression').valeur) + ' %'), ' de l\'objectif annuel · attendu à date : ', h('span', m('attendu'), Math.round(g('attendu').valeur) + ' %'),
-' · projection fin d\'année : ', h('b', m('projection'), eur(g('projection').valeur)), h('b', {}, ' HT')));
+h('div', {class: 'ed-hero-f'}, h('span', m('progression'), Math.round(g('progression').valeur) + ' %'), ' de l\'objectif annuel · attendu à date : ', h('span', m('attendu'), Math.round(g('attendu').valeur) + ' %')),
+landing('annuel', D, 'att_an', 'Atterrissage fin d\'année', 'Année terminée : c\'est le CA final.'));
 });
 dash.draw('a-bref-l', brefDraw('annuel'));
 dash.draw('a-tiles', (el) => {
@@ -570,7 +592,7 @@ pmTile('annuel', D, 'Point mort annuel atteint le', true), rainTile('annuel', D)
 dash.draw('a-mois-c', (el) => {
 const D = load('annuel'); if (!guard(el, D)) return;
 const ms = D.list('mois');
-columns(el, ms.map((r) => ({v: r.valeur, v2: r.ref, color: r.valeur >= r.ref ? 'var(--ed-green)' : 'var(--ed-coral)', tick: r.texte.slice(0, 1),
+columns(el, ms.map((r) => ({v: r.valeur, v2: r.ref, color: (r.ecart ?? 0) >= 0 ? 'var(--ed-green)' : 'var(--ed-coral)', tick: r.texte.slice(0, 1),
 tip: r.texte + ' · ' + (r.valeur == null ? 'objectif ' + eur(r.ref) : eur(r.valeur) + ' HT (' + pct(r.ecart) + ' vs obj.)')})), {pair: true, aria: 'CA HT mois par mois face à l\'objectif'});
 el.append(h('div', {class: 'ed-legend'}, h('span', {}, h('i', {style: 'background:var(--ed-pale)'}), 'objectif'),
 h('span', {}, h('i', {style: 'background:var(--ed-green)'}), 'réalisé ≥ objectif'), h('span', {}, h('i', {style: 'background:var(--ed-coral)'}), 'réalisé < objectif')));
@@ -581,7 +603,7 @@ const g = h('div', {class: 'ed-tbl', style: 'grid-template-columns:minmax(0,1fr)
 g.append(h('div', {class: 'h l'}, 'Mois'), h('div', {class: 'h'}, 'CA HT'), h('div', {class: 'h'}, 'vs obj.'), h('div', {class: 'h'}, 'Tickets'), h('div', {class: 'h'}, 'Panier TTC'));
 for (const r of D.list('mois').filter((r) => r.valeur != null)) {
 const m = (f) => mk('annuel', 'mois', r.cle, f);
-g.append(h('div', {class: 'l'}, r.texte), h('div', m(), eur(r.valeur)), h('div', {class: okc(r.ecart), style: 'font-weight:700', ...m('ecart')}, pct(r.ecart)),
+g.append(h('div', {class: 'l'}, r.texte + (r.flag === 'en_cours' ? ' (en cours)' : '')), h('div', m(), eur(r.valeur)), h('div', {class: okc(r.ecart), style: 'font-weight:700', ...m('ecart')}, pct(r.ecart)),
 h('div', m('qte'), num(r.qte)), h('div', m('panier'), eur(r.panier, 2)));
 }
 el.replaceChildren(g);
