@@ -128,7 +128,7 @@ textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-ra
 <script>
 (function(){
   // Adresse du script Google (Déployer > Application Web). Tout le reste se règle dans le script.
-  var API_URL = '__API_URL__';
+  var API_URL = 'https://script.google.com/macros/s/AKfycbzJeYIsZZjGrCOXugGxIxEx-IJpBVeir65EK9T6XkYA4jZ4J4mbuFA8pzaixCK9a21-9g/exec';
 
   var $ = function(s){ return document.querySelector(s); };
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
