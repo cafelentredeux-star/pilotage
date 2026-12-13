@@ -343,7 +343,7 @@ h('div', {class: 'ed-land-k'}, label),
 h('div', {class: 'ed-land-v'}, h('b', m('montant'), eur(a.valeur)), h('span', {}, 'HT'),
 h('span', {class: 'ed-chip'}, h('b', m('montant', 'ecart'), arrow(a.ecart) + pct1(a.ecart)), ' vs objectif (', h('span', m('montant', 'ref'), eur(a.ref)), ')')),
 h('div', {class: 'ed-land-f'}, reste === 0 ? fin : ['fourchette ', h('span', m('bas'), eur(lo.valeur)), ' – ', h('span', m('haut'), eur(hi.valeur)),
-' · ', h('span', m('montant', 'qte'), num(reste)), ' jours d\'ouverture restants · se précise chaque jour']));
+' · ', h('span', m('montant', 'qte'), num(reste)), ' jours d\'ouverture restants']));
 }
 function tile(label, valueNode, sub) {
 return h('div', {class: 'ed-tile'}, h('div', {class: 'ed-tile-k'}, label), h('div', {class: 'ed-tile-v'}, valueNode), h('div', {class: 'ed-tile-s'}, sub));
@@ -397,7 +397,7 @@ g.append(h('div', {class: 'c', style: 'background:color-mix(in srgb,var(--ed-dee
 g.append(h('span', {class: 'ed-mut', style: 'font-size:11px'}, 'Part'), ...parts.map((p) => h('span', {class: 'pt', ...mk(ds, p.bloc, p.cle)}, Math.round(p.valeur) + ' %')));
 const pan = D.list('cren_panier');
 if (pan.length) g.append(h('span', {class: 'ed-mut', style: 'font-size:11px'}, 'Panier'), ...pan.map((p) => h('span', {class: 'pt', ...mk(ds, p.bloc, p.cle)}, eur(p.valeur, 2))));
-return h('div', {}, g, h('p', {class: 'ed-small'}, 'CA HT moyen par créneau, selon le jour de la semaine. En bas : part de chaque créneau dans le CA, et panier moyen TTC par ticket.'));
+return h('div', {}, g);
 }
 function pmTile(ds, D, label, byDate) {
 const a = D.get('pointmort', 'atteint');
