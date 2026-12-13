@@ -110,8 +110,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);o
 .lg-box .logo{height:44px;margin:0 auto 26px}
 .lg-box h1{font:700 28px/1.1 var(--display);margin:0 0 6px;letter-spacing:-.01em}
 .lg-box p{font-size:15px;color:var(--muted);margin:0 0 22px}
-.lg-box input[type=password]{width:100%;font:inherit;font-size:17px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);outline:none}
-.lg-box input[type=password]:focus{border-color:var(--accent-text)}
+.pwf{position:relative}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--accent-text);font:600 14px var(--body);padding:10px}
+.lg-box #pw{width:100%;padding-right:92px!important;font:inherit;font-size:17px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);outline:none}
+.lg-box #pw:focus{border-color:var(--accent-text)}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 2px 18px;font-size:15px;color:var(--ink);text-align:left;cursor:pointer}
 .sw input{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:999px;background:var(--line);position:relative;flex:none;margin:0;transition:background .2s;cursor:pointer}
 .sw input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s}
@@ -169,7 +171,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);o
 <h1>Pilotage</h1>
 <p>Accès réservé à l'équipe.</p>
 <input type="text" name="username" value="pilotage" autocomplete="username" hidden>
-<input type="password" id="pw" name="password" autocomplete="current-password" placeholder="Mot de passe" required>
+<div class="pwf"><input type="password" id="pw" name="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Mot de passe" required><button type="button" class="eye" id="eye" aria-label="Afficher le mot de passe">Afficher</button></div>
 <label class="sw">Rester connecté sur cet appareil <input type="checkbox" id="rem" checked></label>
 <button class="btn" type="submit">Ouvrir</button>
 <div class="lg-err" id="err"></div>
@@ -644,7 +646,7 @@ get: function(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e) 
 set: function(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e) {} },
 del: function(){ try { localStorage.removeItem(KEY); } catch(e) {} }
 };
-var box, SHELL_V = '271ed6d23a';
+var box, SHELL_V = '10908721fc';
 // Nouvelle version de l'app publiée ? On recharge la page une fois (l'iPhone garde sinon l'ancienne en mémoire).
 async function newShell(){
 try { var r = await fetch('version.json?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) return false;
@@ -694,14 +696,19 @@ document.getElementById('out').addEventListener('click', function(){ store.del()
 document.getElementById('lgf').addEventListener('submit', async function(ev){
 ev.preventDefault();
 var btn = ev.target.querySelector('button'); btn.disabled = true; document.getElementById('err').textContent = '';
+var err = document.getElementById('err'), key, payload;
 try {
-var key = await keyFromPw(document.getElementById('pw').value, b64(box.salt), box.iter);
-var payload = await decrypt(key); curKey = key;
-if (document.getElementById('rem').checked) store.set({salt: box.salt, k: tob64(await crypto.subtle.exportKey('raw', key))});
-show(payload);
-} catch(e) { document.getElementById('err').textContent = 'Mot de passe incorrect.'; }
+key = await keyFromPw(document.getElementById('pw').value.trim(), b64(box.salt), box.iter);
+payload = await decrypt(key);
+} catch(e) { err.textContent = 'Mot de passe incorrect.'; btn.disabled = false; return; }
+curKey = key;
+try { if (document.getElementById('rem').checked) store.set({salt: box.salt, k: tob64(await crypto.subtle.exportKey('raw', key))}); } catch(e) {}
+try { show(payload); } catch(e) { err.textContent = 'Erreur d\'affichage : ' + (e && e.message || e); }
 btn.disabled = false;
 });
+document.getElementById('pw').addEventListener('input', function(){ document.getElementById('err').textContent = ''; });
+document.getElementById('eye').addEventListener('click', function(){ var i = document.getElementById('pw'), v = i.type === 'password'; i.type = v ? 'text' : 'password'; this.textContent = v ? 'Masquer' : 'Afficher'; });
+if (!(window.crypto && crypto.subtle && window.DecompressionStream)) { askPw('Navigateur trop ancien : mettez à jour l\'iPhone (iOS 16.4 ou plus récent).'); return; }
 if (await newShell()) return;
 try { box = await load(); } catch(e) { askPw('Données indisponibles pour le moment.'); return; }
 var saved = store.get();
